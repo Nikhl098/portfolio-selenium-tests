@@ -1,10 +1,10 @@
 # Manual Test Cases: Portfolio Website
 
-**Application under test:** https://nikhl098.github.io/
-**Prepared by:** Nikhil Pratap Singh
-**Date:** December 2026
-**Browser:** Google Chrome (Windows), latest stable
-**Environment:** Production (GitHub Pages)
+- **Application under test:** https://nikhl098.github.io/
+- **Prepared by:** Nikhil Pratap Singh
+- **Date:** December 2026
+- **Browser:** Google Chrome (Windows), latest stable
+- **Environment:** Production (GitHub Pages)
 
 These cases cover the same site the Selenium suite automates, plus the areas a script cannot judge: content, animation behaviour, responsive layout and what happens with invalid input.
 
