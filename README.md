@@ -2,7 +2,7 @@
 
 Automated UI test suite for my QA portfolio site: **https://nikhl098.github.io/**
 
-Written in Java with Selenium WebDriver and TestNG. 10 tests, all passing.
+Java 17, Selenium WebDriver 4.41.0 and TestNG 7.7.1. Ten tests, all passing. Clone the repo and run `mvn test`.
 
 The same site also has a set of manual test cases in [MANUAL_TEST_CASES.md](MANUAL_TEST_CASES.md), so the project shows both sides of testing: checks written by hand, and the repeatable suite below.
 
@@ -23,50 +23,35 @@ The same site also has a set of manual test cases in [MANUAL_TEST_CASES.md](MANU
 
 ## Tech stack
 
-- **Java** (JDK 17)
+- **Java 17** (`maven.compiler.release` 17)
 - **Selenium WebDriver 4.41.0** (`selenium-java`)
-- **TestNG 7.7.1**
-- **Google Chrome** on Windows; ChromeDriver is resolved automatically by Selenium Manager, so no driver download is needed
+- **TestNG 7.7.1**, run by Maven Surefire 3.2.5
+- **Google Chrome**; Selenium Manager downloads the matching ChromeDriver automatically, so there is no driver to install
 
-## Files
+## Project layout
 
-| File | Purpose |
+| Path | Purpose |
 |---|---|
-| `PortfolioTest.java` | The automated suite (package `org.BasicsOfTestng`) |
+| `pom.xml` | Maven build: the two dependencies and the Surefire setup that runs `PortfolioTest` |
+| `src/test/java/org/BasicsOfTestng/PortfolioTest.java` | The automated suite |
 | `MANUAL_TEST_CASES.md` | 20 manual test cases for the same site, with steps and expected results |
 
 ## How to run
 
-### Eclipse (how I run it)
-
-1. Create or import a Maven project with JDK 17.
-2. Add the two dependencies to `pom.xml`:
-
-```xml
-<dependency>
-  <groupId>org.seleniumhq.selenium</groupId>
-  <artifactId>selenium-java</artifactId>
-  <version>4.41.0</version>
-</dependency>
-<dependency>
-  <groupId>org.testng</groupId>
-  <artifactId>testng</artifactId>
-  <version>7.7.1</version>
-</dependency>
-```
-
-3. Put `PortfolioTest.java` in `src/test/java/org/BasicsOfTestng/`.
-4. Right-click the file and choose **Run As > TestNG Test**.
-
-### Command line
-
-With the same dependencies in a Maven project, run:
+### Maven
 
 ```bash
+git clone https://github.com/Nikhl098/portfolio-selenium-tests.git
+cd portfolio-selenium-tests
 mvn test
 ```
 
-Surefire picks up any class whose name ends in `Test`.
+Surefire is configured to run `PortfolioTest`, so `mvn test` executes all ten tests. A passing run ends with `Tests run: 10, Failures: 0, Errors: 0, Skipped: 0` and `BUILD SUCCESS`. Chrome has to be installed on the machine; nothing else needs setting up.
+
+### Eclipse
+
+1. **File > Import > Existing Maven Projects** and pick the cloned folder.
+2. Right-click `PortfolioTest.java` and choose **Run As > TestNG Test**.
 
 ## Notes
 
